@@ -9,7 +9,7 @@ Core plugin for the Akitos plugin network. Provides the shared economy, banking,
 
 ## Installation
 
-1. Drop `AkitosCore-21.2.5.jar` into your `plugins/` folder.
+1. Drop `AkitosCore-21.2.7.jar` into your `plugins/` folder.
 2. Restart the server. Default configuration and language files are generated on first run.
 3. Install any Akitos addon plugin (AkitosGambling, AkitosVault, AkitosDrugs, AkitosLobby) alongside it. Addons will refuse to enable if their own major/minor version (the `X.Y` in `vX.Y.Z`) doesn't match AkitosCore's.
 
