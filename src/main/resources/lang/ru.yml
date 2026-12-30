@@ -53,3 +53,66 @@ drugs: {}
 # зашиты напрямую в коде как Adventure Component,
 # см. пункт о расширении lang.yml в FUTURE.md.
 lobby: {}
+
+# -------------------------------------------------------------
+# AkitosNPCs
+# -------------------------------------------------------------
+# Первый плагин в сети, который реально использует общую систему
+# языка, а не хранит сообщения зашитыми в своём коде.
+npcs:
+  no-permission: "&cУ вас нет прав!"
+  player-only: "&cЭту команду можно использовать только в игре!"
+  usage:
+    create: "&cИспользование: /akitosnpcs create <npc-id> <shop>"
+    edit: "&cИспользование: /akitosnpcs edit <shop>"
+    delete: "&cИспользование: /akitosnpcs delete <shop>"
+  invalid-npc-id: "&cNPC ID должен быть числом!"
+  invalid-shop-name: "&cИмя магазина может содержать только буквы, цифры и _!"
+  shop-already-exists: "&cТакой магазин уже существует!"
+  shop-created: "&a\u2714 Магазин &e{shop} &aсоздан!"
+  shop-not-found: "&cТакой магазин не найден!"
+  shop-deleted: "&a\u2714 Магазин &e{shop} &aудалён!"
+  no-shops: "&cМагазинов пока нет."
+  shops-header: "&6&lМагазины:"
+  shop-list-entry: "&e\u2022 &f{shop} &7(NPC ID: &e{npc-id}&7)"
+  reload-success: "&a\u2714 Конфиг перезагружен!"
+  help:
+    header: "&6&lAkitosNPCs"
+    create: "&e/akitosnpcs create <npc-id> <shop>"
+    edit: "&e/akitosnpcs edit <shop>"
+    delete: "&e/akitosnpcs delete <shop>"
+    list: "&e/akitosnpcs list"
+    reload: "&e/akitosnpcs reload"
+  already-purchased:
+    title: "&c&lУЖЕ КУПЛЕНО"
+    lore: "&7Вы уже приобрели этот товар."
+    message: "&c\u2718 &fВы уже приобрели этот товар!"
+  item-load-failed: "&c\u2718 &fНе удалось загрузить предмет!"
+  insufficient-funds: "&c\u2718 &fУ вас недостаточно средств!"
+  insufficient-space: "&c\u2718 &fНедостаточно места в инвентаре!"
+  withdraw-failed: "&c\u2718 &fНе удалось списать средства!"
+  give-item-failed: "&c\u2718 &fНе удалось выдать предмет. Деньги возвращены!"
+  purchase-command-failed: "&c\u2718 &fНе удалось выполнить покупку. Деньги возвращены!"
+  purchase-success: "&a\u2714 &fПокупка успешна! &7Списано: &e{price} px"
+  shop-item:
+    price: "&7Цена: &e{price} px"
+    click-to-buy: "&a&lНАЖМИТЕ, ЧТОБЫ КУПИТЬ"
+  editor:
+    help-title: "&e&lКАК ИСПОЛЬЗОВАТЬ"
+    help-line1: "&7Положите предмет в слот."
+    help-line2: "&7ПКМ по предмету, чтобы установить цену."
+    help-line3: "&7Нажмите Сохранить."
+    save-title: "&a&lСОХРАНИТЬ"
+    save-lore1: "&7Сохранить все предметы"
+    save-lore2: "&7и цены."
+    close-title: "&c&lЗАКРЫТЬ"
+    close-lore: "&7Закрыть редактор без сохранения."
+    enter-price: "&eВведите цену предмета в чат."
+    enter-price-cancel-hint: "&7Напишите &ccancel &7для отмены."
+    price-cancelled: "&cУстановка цены отменена."
+    price-invalid: "&cВведите корректное число!"
+    price-negative: "&cЦена не может быть отрицательной!"
+    price-set: "&a\u2714 Цена установлена: &e{price} px"
+    price-set-hint: "&7Теперь снова откройте редактор и нажмите &aСОХРАНИТЬ"
+    saved: "&a\u2714 Все предметы сохранены!"
+    closed-no-save: "&cРедактор закрыт без сохранения."

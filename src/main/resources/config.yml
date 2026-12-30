@@ -9,6 +9,10 @@ economy:
   currency-name: "Pixels"
   currency-symbol: "px"
   starting-balance: 100.0
+  # Hard ceiling on any single player's balance. Prevents a NaN/Infinity amount
+  # (from a malformed external call, e.g. through the Vault bridge) from setting
+  # an absurd balance. Set to -1 to disable the cap entirely.
+  max-balance: 1000000000.0
 
 # Player data settings
 data:

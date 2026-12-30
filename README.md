@@ -9,9 +9,9 @@ Core plugin for the Akitos plugin network. Provides the shared economy, banking,
 
 ## Installation
 
-1. Drop `AkitosCore-21.2.7.jar` into your `plugins/` folder.
+1. Drop `AkitosCore-21.2.8.jar` into your `plugins/` folder.
 2. Restart the server. Default configuration and language files are generated on first run.
-3. Install any Akitos addon plugin (AkitosVault, AkitosLobby) alongside it. Addons will refuse to enable if their own major/minor version (the `X.Y` in `vX.Y.Z`) doesn't match AkitosCore's.
+3. Install any Akitos addon plugin (AkitosGambling, AkitosVault, AkitosDrugs, AkitosLobby) alongside it. Addons will refuse to enable if their own major/minor version (the `X.Y` in `vX.Y.Z`) doesn't match AkitosCore's.
 
 ## Commands
 
@@ -39,10 +39,11 @@ Alias: `/ac`
 | `economy.currency-name` | string | `Pixels` | Display name for the shared currency. |
 | `economy.currency-symbol` | string | `px` | Short symbol appended to formatted amounts. |
 | `economy.starting-balance` | double | `100.0` | Balance given to a player on their first join. |
+| `economy.max-balance` | double | `1000000000.0` | Hard ceiling on any single player's balance. `-1` disables the cap. |
 | `data.save-interval-seconds` | integer | `300` | How often player data is written to disk, in seconds. Minimum `30`, maximum `3600`. |
 | `metrics.enabled` | boolean | `true` | Whether anonymous usage statistics are sent via bStats. Addons report through Core rather than talking to bStats directly, so this one toggle covers the whole network. |
 
-Language files live at `AkitosPlugins/AkitosCore/lang/en.yml` and `lang/ru.yml`. As of `21.2.5` this file is shared across the whole network: alongside Core's own `core`, `info`, and `addons` sections, it holds a labeled, currently-empty block reserved for each addon (such as `lobby`), so that translating the entire network's player-facing text is a matter of editing one pair of files rather than hunting through every plugin's jar. Addon-specific content in those blocks is planned but not yet populated.
+Language files live at `AkitosPlugins/AkitosCore/lang/en.yml` and `lang/ru.yml`. As of `21.2.5` this file is shared across the whole network: alongside Core's own `core`, `info`, and `addons` sections, it holds a labeled, currently-empty block reserved for each addon (`gambling`, `drugs`, `lobby`), so that translating the entire network's player-facing text is a matter of editing one pair of files rather than hunting through every plugin's jar. Addon-specific content in those blocks is planned but not yet populated.
 
 ## For addon developers
 
@@ -86,5 +87,7 @@ Main.registerAddon(this); // where `this` implements AkitosAddon
 
 AkitosCore is the mandatory hard dependency for every plugin in the network. All plugins share the same network version (`Y` in `vX.Y.Z`) and must be kept in sync.
 
+* [AkitosGambling](https://github.com/AkitoSekuna/AkitosGambling)
 * [AkitosVault](https://github.com/AkitoSekuna/AkitosVault)
+* [AkitosDrugs](https://github.com/AkitoSekuna/AkitosDrugs)
 * [AkitosLobby](https://github.com/AkitoSekuna/AkitosLobby)

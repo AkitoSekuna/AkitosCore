@@ -56,3 +56,66 @@ drugs: {}
 # see FUTURE.md's lang.yml expansion item for the planned
 # follow-on migration.
 lobby: {}
+
+# -------------------------------------------------------------
+# AkitosNPCs
+# -------------------------------------------------------------
+# First plugin in the network to actually use the shared lang
+# system rather than hardcoding messages in its own source.
+npcs:
+  no-permission: "&cYou don't have permission to do this."
+  player-only: "&cThis command can only be run by a player."
+  usage:
+    create: "&cUsage: /akitosnpcs create <npc-id> <shop>"
+    edit: "&cUsage: /akitosnpcs edit <shop>"
+    delete: "&cUsage: /akitosnpcs delete <shop>"
+  invalid-npc-id: "&cNPC ID must be a number!"
+  invalid-shop-name: "&cShop name may only contain letters, numbers, and _!"
+  shop-already-exists: "&cA shop with that name already exists!"
+  shop-created: "&a\u2714 Shop &e{shop} &acreated!"
+  shop-not-found: "&cNo such shop found!"
+  shop-deleted: "&a\u2714 Shop &e{shop} &adeleted!"
+  no-shops: "&cThere are no shops yet."
+  shops-header: "&6&lShops:"
+  shop-list-entry: "&e\u2022 &f{shop} &7(NPC ID: &e{npc-id}&7)"
+  reload-success: "&a\u2714 Config reloaded!"
+  help:
+    header: "&6&lAkitosNPCs"
+    create: "&e/akitosnpcs create <npc-id> <shop>"
+    edit: "&e/akitosnpcs edit <shop>"
+    delete: "&e/akitosnpcs delete <shop>"
+    list: "&e/akitosnpcs list"
+    reload: "&e/akitosnpcs reload"
+  already-purchased:
+    title: "&c&lALREADY PURCHASED"
+    lore: "&7You've already bought this item."
+    message: "&c\u2718 &fYou've already bought this item!"
+  item-load-failed: "&c\u2718 &fFailed to load the item!"
+  insufficient-funds: "&c\u2718 &fYou don't have enough money!"
+  insufficient-space: "&c\u2718 &fNot enough inventory space!"
+  withdraw-failed: "&c\u2718 &fFailed to charge your balance!"
+  give-item-failed: "&c\u2718 &fFailed to give the item. Money refunded!"
+  purchase-command-failed: "&c\u2718 &fFailed to complete the purchase. Money refunded!"
+  purchase-success: "&a\u2714 &fPurchase successful! &7Charged: &e{price} px"
+  shop-item:
+    price: "&7Price: &e{price} px"
+    click-to-buy: "&a&lCLICK TO BUY"
+  editor:
+    help-title: "&e&lHOW TO USE"
+    help-line1: "&7Place an item in a slot."
+    help-line2: "&7Right-click an item to set its price."
+    help-line3: "&7Click Save when done."
+    save-title: "&a&lSAVE"
+    save-lore1: "&7Save all items"
+    save-lore2: "&7and prices."
+    close-title: "&c&lCLOSE"
+    close-lore: "&7Close the editor without saving."
+    enter-price: "&eType the item's price in chat."
+    enter-price-cancel-hint: "&7Type &ccancel &7to cancel."
+    price-cancelled: "&cPrice entry cancelled."
+    price-invalid: "&cEnter a valid number!"
+    price-negative: "&cPrice cannot be negative!"
+    price-set: "&a\u2714 Price set: &e{price} px"
+    price-set-hint: "&7Reopen the editor and click &aSAVE&7 to apply it."
+    saved: "&a\u2714 All items saved!"
+    closed-no-save: "&cEditor closed without saving."

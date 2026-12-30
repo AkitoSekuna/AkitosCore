@@ -52,6 +52,10 @@ public class ConfigManager {
         return config.getDouble("economy.starting-balance", 100.0);
     }
 
+    public double getMaxBalance() {
+        return config.getDouble("economy.max-balance", 1_000_000_000.0);
+    }
+
     // --- Data ---
 
     public int getSaveInterval() {
