@@ -9,10 +9,27 @@ import java.util.logging.Level;
 
 public class EconomyManager implements IEconomyAPI {
 
+    /** Smallest payment the economy accepts. Zero is still allowed as a free, no-op payment. */
+    static final double MIN_PAYMENT = 1.0;
+
     private final Main plugin;
 
     public EconomyManager(Main plugin) {
         this.plugin = plugin;
+    }
+
+    /** True for a finite payment of at least MIN_PAYMENT, or exactly zero. */
+    static boolean isValidPayment(double amount) {
+        return Double.isFinite(amount) && (amount == 0 || amount >= MIN_PAYMENT);
+    }
+
+    /**
+     * Balances are whole numbers, so the payment itself is rounded before it is applied.
+     * Rounding only the resulting balance made the two sides of one transfer differ:
+     * taking 1.5 removed 1 while giving 1.5 added 2, which created money.
+     */
+    static double toWholePayment(double amount) {
+        return Math.round(amount);
     }
 
     @Override
@@ -55,13 +72,13 @@ public class EconomyManager implements IEconomyAPI {
 
     @Override
     public void give(UUID uuid, double amount) {
-        if (!Double.isFinite(amount)) {
+        if (!isValidPayment(amount)) {
             plugin.getLogger().log(Level.WARNING,
-                    "Rejected give for {0}: amount was not finite ({1}).",
-                    new Object[]{uuid, amount});
+                    "Rejected give for {0}: invalid amount ({1}), minimum is {2}.",
+                    new Object[]{uuid, amount, MIN_PAYMENT});
             return;
         }
-        setBalance(uuid, getBalance(uuid) + amount);
+        setBalance(uuid, getBalance(uuid) + toWholePayment(amount));
     }
 
     @Override
@@ -73,22 +90,23 @@ public class EconomyManager implements IEconomyAPI {
         // sufficient, return true, and the caller would grant whatever it was gating
         // on take() succeeding, without any balance actually being deducted (setBalance
         // would separately no-op on the resulting NaN). Rejecting here closes that path.
-        if (!Double.isFinite(amount) || amount < 0) {
+        if (!isValidPayment(amount)) {
             plugin.getLogger().log(Level.WARNING,
-                    "Rejected take for {0}: invalid amount ({1}).",
-                    new Object[]{uuid, amount});
+                    "Rejected take for {0}: invalid amount ({1}), minimum is {2}.",
+                    new Object[]{uuid, amount, MIN_PAYMENT});
             return false;
         }
 
+        double whole = toWholePayment(amount);
         double balance = getBalance(uuid);
-        if (balance < amount) return false;
-        setBalance(uuid, balance - amount);
+        if (balance < whole) return false;
+        setBalance(uuid, balance - whole);
         return true;
     }
 
     @Override
     public boolean has(UUID uuid, double amount) {
-        return getBalance(uuid) >= amount;
+        return getBalance(uuid) >= toWholePayment(amount);
     }
 
     @Override

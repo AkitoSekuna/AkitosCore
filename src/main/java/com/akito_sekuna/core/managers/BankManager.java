@@ -78,7 +78,8 @@ public class BankManager implements IBankAPI {
 
     @Override
     public BankResult deposit(String name, double amount) {
-        if (Double.isNaN(amount) || Double.isInfinite(amount) || amount <= 0) return BankResult.INVALID_AMOUNT;
+        if (amount == 0 || !EconomyManager.isValidPayment(amount)) return BankResult.INVALID_AMOUNT;
+        amount = EconomyManager.toWholePayment(amount);
         if (!cache.containsKey(name)) return BankResult.ACCOUNT_NOT_FOUND;
         double newBalance = cache.get(name) + amount;
         if (newBalance > MAX_BALANCE) return BankResult.INVALID_AMOUNT;
@@ -89,7 +90,8 @@ public class BankManager implements IBankAPI {
 
     @Override
     public BankResult withdraw(String name, double amount) {
-        if (Double.isNaN(amount) || Double.isInfinite(amount) || amount <= 0) return BankResult.INVALID_AMOUNT;
+        if (amount == 0 || !EconomyManager.isValidPayment(amount)) return BankResult.INVALID_AMOUNT;
+        amount = EconomyManager.toWholePayment(amount);
         if (!cache.containsKey(name)) return BankResult.ACCOUNT_NOT_FOUND;
         if (cache.get(name) < amount) return BankResult.INSUFFICIENT_FUNDS;
         cache.put(name, cache.get(name) - amount);

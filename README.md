@@ -9,7 +9,7 @@ Core plugin for the Akitos plugin network. Provides the shared economy, banking,
 
 ## Installation
 
-1. Drop `AkitosCore-21.2.8.jar` into your `plugins/` folder.
+1. Drop `AkitosCore-21.2.9.jar` into your `plugins/` folder.
 2. Restart the server. Default configuration and language files are generated on first run.
 3. Install any Akitos addon plugin (AkitosGambling, AkitosVault, AkitosDrugs, AkitosLobby) alongside it. Addons will refuse to enable if their own major/minor version (the `X.Y` in `vX.Y.Z`) doesn't match AkitosCore's.
 
@@ -42,6 +42,8 @@ Alias: `/ac`
 | `economy.max-balance` | double | `1000000000.0` | Hard ceiling on any single player's balance. `-1` disables the cap. |
 | `data.save-interval-seconds` | integer | `300` | How often player data is written to disk, in seconds. Minimum `30`, maximum `3600`. |
 | `metrics.enabled` | boolean | `true` | Whether anonymous usage statistics are sent via bStats. Addons report through Core rather than talking to bStats directly, so this one toggle covers the whole network. |
+
+Balances are whole numbers. The smallest payment is 1: anything between 0 and 1, or below 0, is rejected. Larger fractional payments are rounded to the nearest whole number before they are applied, so both sides of a transfer always move the same amount. The same rule applies to bank deposits and withdrawals.
 
 Language files live at `AkitosPlugins/AkitosCore/lang/en.yml` and `lang/ru.yml`. As of `21.2.5` this file is shared across the whole network: alongside Core's own `core`, `info`, and `addons` sections, it holds a labeled, currently-empty block reserved for each addon (`gambling`, `drugs`, `lobby`), so that translating the entire network's player-facing text is a matter of editing one pair of files rather than hunting through every plugin's jar. Addon-specific content in those blocks is planned but not yet populated.
 
