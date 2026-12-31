@@ -94,12 +94,8 @@ public class PlayerDataManager implements IPlayerDataAPI {
     }
 
     // Internal full-replace update used by EconomyManager.
-    public void updateData(PlayerData data) {
-        cache.put(data.uuid(), data);
-    }
-
-    // If the player is online, behaves exactly like updateData() (cache only,
-    // the periodic saveAll() timer flushes it later). If offline, writes straight to
+    // If the player is online, only the cache is updated (the periodic
+    // saveAll() timer flushes it later). If offline, writes straight to
     // disk and deliberately does NOT add them to the online cache -- keeps this from
     // becoming an unbounded memory leak if something like /baltop scans every player
     // who's ever joined.
